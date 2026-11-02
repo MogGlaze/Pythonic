@@ -4,7 +4,7 @@ today = date.today()
 
 
 products = { ## Total list of products
-    "Banana" :5.00,
+    "Bananaaaaaa" :5.00,
     "Gummy" :3.99,
     "MilkShake" : 2.99,
     "HotPocket" : 3.99,
