@@ -14,7 +14,7 @@ shopping_cart = {} ## Shopping cart
 
 def display_products(): ### Function for displaying products
     print("Available Items")
-    # Display products with a numbered list for easy selection
+    # Disp  lay products with a numbered list for easy selection
     for index, (item, price) in enumerate(products.items(), 1):
         print(f"{index}. {item} - ${price:.2f}")
         
