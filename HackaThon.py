@@ -27,7 +27,7 @@ def check_in(student):
         print("Student not found")
     
     elif student in checked_in:
-        print("Student checked in")
+        print("Student already checked in!")
     
     else:
         print(f"Added {student}")
@@ -54,11 +54,15 @@ def remove_one(remove):
     if checked_in == "":
         return "there are no check-ins to remove"
     
-    removed_name = checked_in.pop(remove)
-    return removed_name
+    elif remove not in checked_in:
+        return "Name does not exist"
+    
+    removed_name = checked_in.pop()
+    return f"Removed: {removed_name}"
 
 def clear_all(confirm):
     while(confirm != "yes" or confirm != "no"):
+        confirm = input("Choice: ")
         if confirm == "yes":
             checked_in.clear()
             return "Reset completed"
@@ -67,7 +71,7 @@ def clear_all(confirm):
             return "Reset cancled"
         
         else:
-            return "Error"
+            print("error")
 
 def regi_newStudent(name):
     if name in registrations:
@@ -76,7 +80,7 @@ def regi_newStudent(name):
     x,y,z = workshops
     print(f"1.{x} 2.{y} 3.{z}")
     
-    choice = int(input("Choose a selection"))
+    choice = 0
     while(choice != 1 or choice != 2 or choice != 3):
         choice = int(input("Choose a selection"))
         if(choice == 1 or choice == 2 or choice == 3):
@@ -90,8 +94,8 @@ def change_workshop(student):
         print(f"{student}: {registrations[student]} ")
         x,y,z = workshops
         print(f"1.{x} 2.{y} 3.{z}")
-            
-        choice = int(input("Choose a selection"))
+        
+        choice = 0
         while(choice != 1 or choice != 2 or choice != 3):
                 choice = int(input("Choose a selection"))
                 if(choice == 1 or choice == 2 or choice == 3):
@@ -102,12 +106,29 @@ def change_workshop(student):
         return "Student not found!"
 
 def view_checkIns(choice):
+    if choice == 1:
+        choice = "Game Design"
+    
+    elif choice == 2:
+        choice = "AI Chatbots"
+    
+    elif choice == 3:
+        choice == "Robotics"
+    
+    else:
+        return "Sorry thats not a workshop"
+    
     set(choice)
     names = checked_in.intersection(choice)
-    print(choice)
-    print(f"Checked in {names}")
-    for i in names:
-        print(f"-{i}")
+    for i in registrations:
+        if i in checked_in:
+            names.add(i)
+    if names == "":
+        print("Nobody checked in")
+    print(f"{choice}")
+    print(names)
+    
+    
 
         
 
@@ -138,12 +159,12 @@ while(choice != 10):
     elif(choice == 2):
         print()
         name = input("Enter name: ").lower()
-        name.strip()
+        name = name.strip()
         print(look_up(name))
     
     elif(choice == 3):
         student = input("Enter Name: ").lower()
-        student.strip()
+        student = student.strip()
         check_in(student)
     
     elif(choice == 4):
@@ -151,10 +172,11 @@ while(choice != 10):
     
     elif(choice == 5):
         remove = input("Remove Who?: ")
-        remove_one(remove)
+        print(remove_one(remove))
     
     elif(choice == 6):
-        confirm = input("Clear?: ").lower()
+        confirm = input("Clear?: ").strip()
+        confirm = confirm.lower()
         print(clear_all(confirm))
     
     elif(choice == 7):
@@ -166,13 +188,13 @@ while(choice != 10):
         print(change_workshop(student))
     
     elif(choice == 9):
-        choice = input("View Check-ins: ")
-        print(view_checkIns(choice))
+        print("1.Game Design, 2. Robotics, 3. AI CHATBOT")
+        choice = int(input("View Check-ins: "))
+        view_checkIns(choice)
     
     elif(choice == 10):
         print("GoodBye")
     else:
         print("That wasnt an option")
 
-        
         
